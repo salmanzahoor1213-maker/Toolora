@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Toolora — Professional CV Builder</title>
+<style>
+:root{--navy:#14213d;--ink:#182235;--muted:#68758a;--purple:#6654e8;--line:#e5e9f2;--bg:#f4f6fb;--white:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#fff;border-bottom:1px solid var(--line);padding:16px 5%;display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:22px;font-weight:850;letter-spacing:-1px;color:var(--navy)}.brand span{color:var(--purple)}
+header small{color:var(--muted)}.wrap{max-width:1240px;margin:28px auto;padding:0 18px}
+.hero{margin-bottom:22px}.eyebrow{color:var(--purple);font-weight:800;font-size:11px;letter-spacing:1.5px;text-transform:uppercase}.hero h1{font-size:clamp(27px,4vw,40px);margin:7px 0;color:var(--navy);letter-spacing:-1.5px}.hero p{color:var(--muted);margin:0}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,.95fr);gap:22px;align-items:start}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px #24375b0b;overflow:hidden}
+.cardhead{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.cardhead h2{font-size:17px;margin:0;color:var(--navy)}.step{font-size:11px;color:var(--purple);background:#f0edff;padding:6px 10px;border-radius:30px;font-weight:800}
+.formbody{padding:20px}.section{margin:0 0 22px}.section h3{font-size:13px;margin:0 0 13px;color:var(--navy);display:flex;align-items:center;gap:8px}.section h3:before{content:"";width:4px;height:15px;border-radius:4px;background:var(--purple)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{margin-bottom:12px}.field.full{grid-column:1/-1}label{display:block;font-size:11px;font-weight:750;color:#526078;margin-bottom:6px}input,textarea{width:100%;border:1px solid #dfe4ee;border-radius:10px;padding:11px 12px;font:inherit;font-size:13px;color:var(--ink);background:#fbfcff;outline:none}input:focus,textarea:focus{border-color:var(--purple);box-shadow:0 0 0 3px #6654e81a}textarea{min-height:78px;resize:vertical}.hint{font-size:11px;color:#8a94a6;margin-top:5px}
+.entry{border:1px solid var(--line);border-radius:12px;padding:13px;margin-bottom:10px;background:#fcfdff}.entrytop{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:12px;font-weight:800;color:var(--navy)}
+.actions{display:flex;gap:9px;flex-wrap:wrap}.btn{border:0;border-radius:10px;padding:11px 15px;font-weight:800;font-size:12px;cursor:pointer}.primary{background:var(--purple);color:#fff;box-shadow:0 6px 15px #6654e833}.soft{background:#f0edff;color:var(--purple)}.outline{background:#fff;color:#58647a;border:1px solid var(--line)}.remove{background:#fff1f1;color:#c44b57;padding:6px 9px}.sticky{position:sticky;top:14px}.previewwrap{padding:18px;background:#eef1f8}.cv{background:#fff;min-height:690px;box-shadow:0 8px 25px #1c2b4914;display:grid;grid-template-columns:34% 66%;color:#263247}
+.cvside{background:var(--navy);color:#fff;padding:27px 19px}.cvmain{padding:31px 25px}.avatar{width:58px;height:58px;border-radius:50%;background:#ffffff20;border:1px solid #ffffff55;display:grid;place-items:center;font-size:23px;font-weight:800;margin-bottom:18px}.cvname{font-size:25px;line-height:1.05;font-weight:850;letter-spacing:-.7px;overflow-wrap:anywhere}.cvrole{color:#c9c7ff;font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:1px;margin-top:9px}.cvline{height:2px;background:#8275f5;margin:20px 0}.sidehead{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:#c9c7ff;font-weight:850;margin:20px 0 9px}.sideitem{font-size:10px;line-height:1.6;color:#edf0f8;margin:5px 0;overflow-wrap:anywhere}.mainhead{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--purple);font-weight:900;border-bottom:1px solid var(--line);padding-bottom:7px;margin:4px 0 12px}.maintext{font-size:11px;line-height:1.65;color:#536078;white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:20px}.cvitem{margin:0 0 15px}.cvitem strong{font-size:12px;color:#1d2a40;display:block}.cvitem small{font-size:10px;color:var(--purple);font-weight:750}.cvitem p{font-size:10px;color:#5d687a;line-height:1.55;margin:5px 0;white-space:pre-wrap}
+footer{text-align:center;color:#8a94a6;font-size:11px;padding:25px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.sticky{position:static}.previewwrap{padding:10px}.cv{min-height:580px}.cvside{padding:20px 14px}.cvmain{padding:23px 17px}}
+@media(max-width:430px){.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.cv{grid-template-columns:35% 65%}.cvside{padding:16px 11px}.cvmain{padding:20px 13px}.cvname{font-size:20px}}
+@media print{body{background:#fff}.no-print,header,.hero,.formcard,footer{display:none!important}.wrap{margin:0;padding:0;max-width:none}.layout{display:block}.previewwrap{padding:0;background:#fff}.cv{box-shadow:none;min-height:100vh;print-color-adjust:exact;-webkit-print-color-adjust:exact}.previewcard{border:0;box-shadow:none}}
+</style>
+</head>
+<body>
+<header><div class="brand">tool<span>ora</span></div><small>Simple tools. More time for what matters.</small></header>
+<div class="wrap">
+<div class="hero"><div class="eyebrow">Career tools · 01</div><h1>Build a CV that gets noticed.</h1><p>Enter your details and watch your professional CV take shape instantly.</p></div>
+<div class="layout">
+<section class="card formcard">
+<div class="cardhead"><h2>Your information</h2><span class="step">STEP 1 OF 1</span></div>
+<div class="formbody">
+<div class="section"><h3>Personal details</h3><div class="grid">
+<div class="field"><label>FULL NAME</label><input id="name" placeholder="e.g. Salman Zahoor"></div>
+<div class="field"><label>JOB TITLE</label><input id="role" placeholder="e.g. Operations Supervisor"></div>
+<div class="field"><label>EMAIL</label><input id="email" type="email" placeholder="you@example.com"></div>
+<div class="field"><label>PHONE</label><input id="phone" placeholder="+92 300 0000000"></div>
+<div class="field full"><label>LOCATION</label><input id="location" placeholder="City, Country"></div>
+<div class="field full"><label>PROFESSIONAL SUMMARY</label><textarea id="summary" placeholder="Write 2–3 sentences about your strengths, experience and career goals..."></textarea></div>
+</div></div>
+<div class="section"><h3>Work experience</h3><div id="experienceList"></div><button class="btn soft" type="button" onclick="addExperience()">+ Add experience</button></div>
+<div class="section"><h3>Education</h3><div id="educationList"></div><button class="btn soft" type="button" onclick="addEducation()">+ Add education</button></div>
+<div class="section"><h3>Skills</h3><div class="field"><label>YOUR KEY SKILLS</label><textarea id="skills" placeholder="Customer service, Team leadership, MS Excel, Communication"></textarea><div class="hint">Separate skills with commas.</div></div></div>
+<div class="actions no-print"><button class="btn primary" type="button" onclick="window.print()">Download / Save as PDF</button><button class="btn outline" type="button" onclick="resetForm()">Clear form</button></div>
+<p class="hint">Tip: In the print screen, choose “Save as PDF”. Your information stays in this browser page.</p>
+</div></section>
+<section class="card previewcard sticky"><div class="cardhead"><h2>Live CV preview</h2><span class="step">LIVE PREVIEW</span></div>
+<div class="previewwrap"><div class="cv" id="cv">
+<aside class="cvside"><div class="avatar" id="avatar">Y</div><div class="cvname" id="pName">Your Name</div><div class="cvrole" id="pRole">Your Professional Title</div><div class="cvline"></div>
+<div class="sidehead">Contact</div><div class="sideitem" id="pEmail">Email address</div><div class="sideitem" id="pPhone">Phone number</div><div class="sideitem" id="pLocation">City, Country</div>
+<div class="sidehead">Core skills</div><div class="sideitem" id="pSkills">Your skills will appear here</div></aside>
+<main class="cvmain"><div class="mainhead">Profile</div><div class="maintext" id="pSummary">A concise professional summary will appear here when you add your details.</div>
+<div class="mainhead">Experience</div><div id="pExperience" class="maintext">Your work experience will appear here.</div>
+<div class="mainhead">Education</div><div id="pEducation" class="maintext">Your education will appear here.</div></main>
+</div></div>
+<div class="cardhead no-print"><span class="hint">Preview updates as you type.</span><button class="btn primary" onclick="window.print()">Export PDF ↗</button></div>
+</section>
+</div></div><footer>© 2026 Toolora · Built to make everyday tasks simpler.</footer>
+<script>
+const $=id=>document.getElementById(id);
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function addExperience(){const n=$('experienceList').children.length+1;const d=document.createElement('div');d.className='entry';d.innerHTML=`<div class="entrytop">Position ${n}<button class="btn remove" type="button" onclick="this.closest('.entry').remove();update()">Remove</button></div><div class="grid"><div class="field"><label>JOB TITLE</label><input class="ex-title" placeholder="Job title"></div><div class="field"><label>COMPANY</label><input class="ex-company" placeholder="Company name"></div><div class="field"><label>DATES</label><input class="ex-date" placeholder="2023 – 2025"></div><div class="field full"><label>RESPONSIBILITIES / ACHIEVEMENTS</label><textarea class="ex-desc" placeholder="Describe your work and achievements..."></textarea></div></div>`;$('experienceList').appendChild(d);d.querySelectorAll('input,textarea').forEach(x=>x.addEventListener('input',update));update();}
+function addEducation(){const n=$('educationList').children.length+1;const d=document.createElement('div');d.className='entry';d.innerHTML=`<div class="entrytop">Education ${n}<button class="btn remove" type="button" onclick="this.closest('.entry').remove();update()">Remove</button></div><div class="grid"><div class="field"><label>QUALIFICATION</label><input class="ed-title" placeholder="Degree / Certificate"></div><div class="field"><label>INSTITUTE</label><input class="ed-school" placeholder="School / College"></div><div class="field"><label>YEAR</label><input class="ed-date" placeholder="2022 – 2024"></div></div>`;$('educationList').appendChild(d);d.querySelectorAll('input').forEach(x=>x.addEventListener('input',update));update();}
+function update(){const name=$('name').value.trim(),role=$('role').value.trim();$('pName').textContent=name||'Your Name';$('avatar').textContent=(name||'Y').split(/\s+/).map(x=>x[0]).join('').slice(0,2).toUpperCase();$('pRole').textContent=role||'Your Professional Title';$('pEmail').textContent=$('email').value||'Email address';$('pPhone').textContent=$('phone').value||'Phone number';$('pLocation').textContent=$('location').value||'City, Country';$('pSummary').textContent=$('summary').value||'A concise professional summary will appear here when you add your details.';const skills=$('skills').value.split(',').map(x=>x.trim()).filter(Boolean);$('pSkills').innerHTML=skills.length?skills.map(esc).join(' · '):'Your skills will appear here';
+const ex=[...document.querySelectorAll('#experienceList .entry')].map(e=>({t:e.querySelector('.ex-title').value,c:e.querySelector('.ex-company').value,d:e.querySelector('.ex-date').value,x:e.querySelector('.ex-desc').value})).filter(a=>a.t||a.c||a.x);$('pExperience').innerHTML=ex.length?ex.map(a=>`<div class="cvitem"><strong>${esc(a.t||'Position')}${a.c?' · '+esc(a.c):''}</strong><small>${esc(a.d)}</small><p>${esc(a.x)}</p></div>`).join(''):'Your work experience will appear here.';
+const ed=[...document.querySelectorAll('#educationList .entry')].map(e=>({t:e.querySelector('.ed-title').value,s:e.querySelector('.ed-school').value,d:e.querySelector('.ed-date').value})).filter(a=>a.t||a.s);$('pEducation').innerHTML=ed.length?ed.map(a=>`<div class="cvitem"><strong>${esc(a.t||'Qualification')}</strong><small>${esc(a.s)} ${a.d?'· '+esc(a.d):''}</small></div>`).join(''):'Your education will appear here.';}
+document.querySelectorAll('#name,#role,#email,#phone,#location,#summary,#skills').forEach(e=>e.addEventListener('input',update));
+function resetForm(){if(!confirm('Clear all CV details?'))return;document.querySelectorAll('input,textarea').forEach(e=>e.value='');$('experienceList').innerHTML='';$('educationList').innerHTML='';update();}
+addExperience();addEducation();update();
+</script></body></html>
