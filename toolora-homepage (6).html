@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Toolora brings simple, free online tools together to help you save time.">
+  <title>Toolora — Free Online Tools to Save Time</title>
+  <style>
+    :root{--ink:#172033;--muted:#64748b;--bg:#f7f9fc;--brand:#6558e8;--brand2:#8b7cf6;--line:#e7eaf1;--white:#fff}
+    *{box-sizing:border-box} body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+    .wrap{max-width:1100px;margin:auto;padding:0 24px}
+    header{height:76px;background:#ffffffd9;border-bottom:1px solid var(--line);display:flex;align-items:center}
+    .nav{display:flex;align-items:center;justify-content:space-between;width:100%}
+    .logo{font-size:25px;font-weight:850;letter-spacing:-1.2px;color:var(--ink);text-decoration:none}.logo span{color:var(--brand)}
+    .nav-note{font-size:13px;color:var(--muted)}
+    .hero{text-align:center;padding:82px 0 48px}
+    .pill{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border:1px solid #e5e1ff;background:#f0eeff;color:#5548c9;border-radius:99px;font-size:12px;font-weight:700}
+    h1{font-size:clamp(38px,6vw,64px);line-height:1.06;letter-spacing:-2.7px;max-width:760px;margin:22px auto 18px}
+    .hero p{font-size:18px;line-height:1.65;color:var(--muted);max-width:620px;margin:0 auto}
+    .tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:850px;margin:22px auto 0}
+    .tool{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:27px;text-align:left;box-shadow:0 10px 30px #17203308}
+    .icon{width:48px;height:48px;border-radius:14px;background:#f0eeff;display:grid;place-items:center;font-size:23px}
+    .tool h2{font-size:21px;margin:18px 0 8px}.tool p{font-size:14px;line-height:1.6;color:var(--muted);margin:0 0 20px}
+    button{border:0;background:var(--brand);color:white;font-weight:700;border-radius:11px;padding:12px 17px;cursor:pointer;font-size:14px}
+    button:hover{background:#5145d0}.secondary{background:#f0eeff;color:#5145d0}.secondary:hover{background:#e6e2ff}
+    .how{padding:58px 0 70px;text-align:center}.how h2{font-size:27px;letter-spacing:-.7px}.how p{color:var(--muted);line-height:1.7}
+    footer{border-top:1px solid var(--line);padding:23px 0;color:var(--muted);font-size:13px}
+    .modal{display:none;position:fixed;inset:0;background:#11182788;padding:20px;z-index:5;overflow:auto}.modal.open{display:grid;place-items:center}
+    .panel{background:white;border-radius:18px;padding:25px;width:min(100%,560px);box-shadow:0 20px 70px #0003}
+    .panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.panel h2{margin:0;font-size:22px}.close{background:#f1f3f8;color:#334155;padding:8px 12px}
+    label{display:block;font-size:13px;font-weight:700;margin:18px 0 7px}
+    input,textarea,select{width:100%;padding:12px;border:1px solid #dce1eb;border-radius:10px;font:inherit;color:var(--ink);background:white}
+    textarea{min-height:95px;resize:vertical}.result{white-space:pre-wrap;background:#f7f8fc;border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:15px;line-height:1.55;display:none}
+    .small{font-size:12px;color:var(--muted);line-height:1.5}
+    @media(max-width:650px){.hero{padding:62px 0 30px}.tools{grid-template-columns:1fr}.tool{padding:23px}h1{letter-spacing:-1.7px}.nav-note{display:none}}
+  </style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="logo" href="#">tool<span>ora</span></a><div class="nav-note">Simple tools. More time for what matters.</div></div></header>
+<main>
+  <section class="hero wrap">
+    <span class="pill">✦ SIMPLE · USEFUL · FREE TO START</span>
+    <h1>Free online tools<br>to save your time.</h1>
+    <p>Useful tools for your work, career and everyday tasks — all in one simple place.</p>
+    <div class="tools">
+      <article class="tool">
+        <div class="icon">📄</div>
+        <h2>CV Builder</h2>
+        <p>Create a clean, professional CV draft by adding your details. Review it and copy the result to your document editor.</p>
+        <button onclick="openTool('cv')">Build my CV</button>
+      </article>
+      <article class="tool">
+        <div class="icon">✍️</div>
+        <h2>Instagram Caption Generator</h2>
+        <p>Turn a few details about your post into caption ideas for your next Instagram upload.</p>
+        <button onclick="openTool('caption')">Generate captions</button>
+      </article>
+    </div>
+  </section>
+  <section class="how wrap">
+    <h2>Everything starts simple.</h2>
+    <p>Choose a tool, enter a few details and get a useful first draft.<br>Toolora is being built one helpful tool at a time.</p>
+  </section>
+</main>
+<footer><div class="wrap">© 2026 Toolora. Built to make everyday tasks simpler. <span style="float:right">Free tools, thoughtfully made.</span></div></footer>
+
+<div class="modal" id="cvModal" role="dialog" aria-modal="true" aria-labelledby="cvTitle">
+ <div class="panel"><div class="panel-head"><h2 id="cvTitle">CV Builder</h2><button class="close" onclick="closeTools()">Close</button></div>
+  <label for="cvName">Full name</label><input id="cvName" placeholder="Your name">
+  <label for="cvRole">Target job title</label><input id="cvRole" placeholder="e.g. Customer Support Assistant">
+  <label for="cvContact">Email or phone</label><input id="cvContact" placeholder="Your contact details">
+  <label for="cvSkills">Skills</label><textarea id="cvSkills" placeholder="e.g. Communication, Excel, teamwork"></textarea>
+  <label for="cvExperience">Experience or education</label><textarea id="cvExperience" placeholder="Add your experience, education or projects"></textarea>
+  <button onclick="makeCV()">Create CV draft</button><button class="secondary" onclick="copyResult('cvResult')">Copy draft</button>
+  <div class="result" id="cvResult"></div><p class="small">This starter version formats the information you provide. It does not invent qualifications or work experience.</p>
+ </div>
+</div>
+<div class="modal" id="captionModal" role="dialog" aria-modal="true" aria-labelledby="captionTitle">
+ <div class="panel"><div class="panel-head"><h2 id="captionTitle">Instagram Caption Generator</h2><button class="close" onclick="closeTools()">Close</button></div>
+  <label for="postTopic">What is your post about?</label><input id="postTopic" placeholder="e.g. New perfume collection">
+  <label for="postTone">Choose a tone</label><select id="postTone"><option>Friendly</option><option>Professional</option><option>Funny</option><option>Elegant</option><option>Motivational</option></select>
+  <label for="postDetails">Any details to include? (optional)</label><textarea id="postDetails" placeholder="Product details, offer, call to action..."></textarea>
+  <button onclick="makeCaptions()">Generate ideas</button>
+  <div class="result" id="captionResult"></div><button class="secondary" onclick="copyResult('captionResult')">Copy captions</button>
+  <p class="small">This first version uses simple built-in templates, not a paid AI API. We can connect an AI service later if needed.</p>
+ </div>
+</div>
+<script>
+function openTool(which){document.getElementById(which==='cv'?'cvModal':'captionModal').classList.add('open')}
+function closeTools(){document.querySelectorAll('.modal').forEach(m=>m.classList.remove('open'))}
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeTools()}));
+function makeCV(){
+ const name=document.getElementById('cvName').value.trim(), role=document.getElementById('cvRole').value.trim(), contact=document.getElementById('cvContact').value.trim(), skills=document.getElementById('cvSkills').value.trim(), exp=document.getElementById('cvExperience').value.trim();
+ if(!name||!role){alert('Please enter your name and target job title.');return}
+ const text=`${name.toUpperCase()}\\n${role}\\n${contact}\\n\\nPROFILE\\nMotivated ${role} candidate seeking an opportunity to contribute and grow.\\n\\nSKILLS\\n${skills||'Add your relevant skills here.'}\\n\\nEXPERIENCE / EDUCATION\\n${exp||'Add your relevant experience, education or projects here.'}`;
+ show('cvResult',text);
+}
+function makeCaptions(){
+ const topic=document.getElementById('postTopic').value.trim(), tone=document.getElementById('postTone').value, details=document.getElementById('postDetails').value.trim();
+ if(!topic){alert('Please describe your post first.');return}
+ let lines;
+ if(tone==='Professional') lines=[`Introducing ${topic}. ${details} Discover more and get in touch.`,`A closer look at ${topic}. ${details} Learn more today.`,`Thoughtfully made, carefully shared: ${topic}. ${details}`];
+ else if(tone==='Funny') lines=[`Not saying ${topic} is the highlight of the day… but it kind of is. 😄`,`POV: You came for a look at ${topic} and stayed for more.`,`A little post about ${topic}, because why not? ✨`];
+ else if(tone==='Elegant') lines=[`${topic}, with a touch of something special. ${details} ✨`,`Simple moments. Beautiful details. ${topic}.`,`Discover the understated charm of ${topic}. ${details}`];
+ else if(tone==='Motivational') lines=[`Small steps can lead to big things. Today, we're sharing ${topic}. ${details}`,`Keep creating, keep growing — here's ${topic}.`,`Every idea starts somewhere. Here's a little about ${topic}.`];
+ else lines=[`A little something about ${topic}! ${details} 💫`,`Sharing ${topic} with you today. What do you think?`,`Good things are better when shared — ${topic}. ✨`];
+ show('captionResult',lines.filter(Boolean).join('\\n\\n'));
+}
+function show(id,value){const el=document.getElementById(id);el.textContent=value;el.style.display='block'}
+function copyResult(id){const text=document.getElementById(id).textContent;if(!text){alert('Generate a result first.');return}navigator.clipboard?.writeText(text).then(()=>alert('Copied!')).catch(()=>alert('Please select and copy the text manually.'))}
+</script>
+</body>
+</html>
